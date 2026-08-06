@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>潮鳴りのアーカイヴ ─ Blue Reverb</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ===== 画面レイヤ ===== -->
+  <div id="stage">
+    <div id="bg-a" class="bg-layer"></div>
+    <div id="bg-b" class="bg-layer"></div>
+    <div id="chars"></div>
+    <div id="cg-layer"></div>
+    <div id="flash"></div>
+  </div>
+
+  <!-- ===== メッセージ窓 ===== -->
+  <div id="msgwin" class="hidden">
+    <div id="namebox"><span id="namebox-text"></span></div>
+    <div id="msgbox">
+      <div id="msgtext"></div>
+      <div id="nextmark">▼</div>
+    </div>
+  </div>
+
+  <!-- ===== 選択肢 ===== -->
+  <div id="choices" class="hidden"></div>
+
+  <!-- ===== 下部コントロール ===== -->
+  <div id="ctrlbar" class="hidden">
+    <button data-act="auto"   title="オート (A)">AUTO</button>
+    <button data-act="skip"   title="スキップ (Ctrl)">SKIP</button>
+    <button data-act="log"    title="バックログ (L)">LOG</button>
+    <button data-act="save"   title="セーブ (S)">SAVE</button>
+    <button data-act="load"   title="ロード">LOAD</button>
+    <button data-act="config" title="コンフィグ">CONFIG</button>
+    <button data-act="hide"   title="ウィンドウ非表示">HIDE</button>
+    <button data-act="title"  title="タイトルへ">TITLE</button>
+  </div>
+
+  <div id="chaptertag" class="hidden"></div>
+  <div id="skipping" class="hidden">▶▶ SKIP</div>
+
+  <!-- ===== タイトル画面 ===== -->
+  <div id="title-screen" class="overlay">
+    <div id="title-bg"></div>
+    <div id="title-inner">
+      <h1 id="game-title">潮鳴りのアーカイヴ</h1>
+      <p id="game-subtitle">B L U E &nbsp; R E V E R B</p>
+      <nav id="title-menu"></nav>
+      <p id="title-stat"></p>
+    </div>
+  </div>
+
+  <!-- ===== 汎用オーバーレイ ===== -->
+  <div id="modal" class="overlay hidden">
+    <div id="modal-panel">
+      <div id="modal-head">
+        <h2 id="modal-title"></h2>
+        <button id="modal-close">×</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ===== トースト ===== -->
+  <div id="toast" class="hidden"></div>
+
+</div>
+
+<!-- ================= engine ================= -->
+<script src="js/engine/util.js"></script>
+<script src="js/engine/audio.js"></script>
+<script src="js/engine/art.js"></script>
+<script src="js/engine/state.js"></script>
+<script src="js/engine/storage.js"></script>
+<script src="js/engine/scenario.js"></script>
+<script src="js/engine/backlog.js"></script>
+<script src="js/engine/ui.js"></script>
+<script src="js/engine/vm.js"></script>
+<script src="js/engine/config.js"></script>
+<script src="js/engine/gallery.js"></script>
+<script src="js/engine/title.js"></script>
+
+<!-- ================= data ================= -->
+<script src="js/data/characters.js"></script>
+<script src="js/data/cgs.js"></script>
+<script src="js/data/endings.js"></script>
+
+<!-- ================= scenario ================= -->
+<script src="js/data/scenario/common_01.js"></script>
+<script src="js/data/scenario/common_02.js"></script>
+<script src="js/data/scenario/common_03.js"></script>
+<script src="js/data/scenario/common_04.js"></script>
+<script src="js/data/scenario/common_05.js"></script>
+<script src="js/data/scenario/common_06.js"></script>
+<script src="js/data/scenario/common_07.js"></script>
+<script src="js/data/scenario/common_08.js"></script>
+
+<script src="js/data/scenario/renny_01.js"></script>
+<script src="js/data/scenario/renny_02.js"></script>
+<script src="js/data/scenario/renny_03.js"></script>
+<script src="js/data/scenario/renny_04.js"></script>
+<script src="js/data/scenario/renny_05.js"></script>
+
+<script src="js/data/scenario/hyu_01.js"></script>
+<script src="js/data/scenario/hyu_02.js"></script>
+<script src="js/data/scenario/hyu_03.js"></script>
+<script src="js/data/scenario/hyu_04.js"></script>
+<script src="js/data/scenario/hyu_05.js"></script>
+
+<script src="js/data/scenario/jinpachi_01.js"></script>
+<script src="js/data/scenario/jinpachi_02.js"></script>
+<script src="js/data/scenario/jinpachi_03.js"></script>
+<script src="js/data/scenario/jinpachi_04.js"></script>
+<script src="js/data/scenario/jinpachi_05.js"></script>
+
+<script src="js/data/scenario/muni_01.js"></script>
+<script src="js/data/scenario/muni_02.js"></script>
+<script src="js/data/scenario/muni_03.js"></script>
+<script src="js/data/scenario/muni_04.js"></script>
+<script src="js/data/scenario/muni_05.js"></script>
+
+<script src="js/data/scenario/gel_01.js"></script>
+<script src="js/data/scenario/gel_02.js"></script>
+<script src="js/data/scenario/gel_03.js"></script>
+<script src="js/data/scenario/gel_04.js"></script>
+<script src="js/data/scenario/gel_05.js"></script>
+
+<script src="js/data/scenario/shiki_01.js"></script>
+<script src="js/data/scenario/shiki_02.js"></script>
+<script src="js/data/scenario/shiki_03.js"></script>
+<script src="js/data/scenario/shiki_04.js"></script>
+<script src="js/data/scenario/shiki_05.js"></script>
+
+<script src="js/data/scenario/grand_01.js"></script>
+<script src="js/data/scenario/grand_02.js"></script>
+<script src="js/data/scenario/grand_03.js"></script>
+<script src="js/data/scenario/grand_04.js"></script>
+<script src="js/data/scenario/grand_05.js"></script>
+
+<script src="js/data/scenario/ending_scenes.js"></script>
+
+<!-- ================= boot ================= -->
+<script src="js/engine/game.js"></script>
+</body>
+</html>
