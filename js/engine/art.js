@@ -355,214 +355,22 @@ var Art = (function () {
   /* ============================================================
      立ち絵
      ============================================================ */
-  /* 表情：目と口のパス */
-  function face(e, eye, seed) {
-    var L = 66, R = 134, EY = 96;      // 目の位置
-    var s = '';
-    var browL = '', browR = '', mouth = '';
-    switch (e) {
-      case 'smile':
-        s += '<path d="M' + (L - 13) + ',' + EY + ' q13,-13 26,0" fill="none" stroke="#2b2b33" stroke-width="4" stroke-linecap="round"/>';
-        s += '<path d="M' + (R - 13) + ',' + EY + ' q13,-13 26,0" fill="none" stroke="#2b2b33" stroke-width="4" stroke-linecap="round"/>';
-        mouth = '<path d="M88,126 q12,10 24,0" fill="none" stroke="#8a4a4a" stroke-width="3.2" stroke-linecap="round"/>';
-        break;
-      case 'sad':
-        s += eyeShape(L, EY, eye, 0.85) + eyeShape(R, EY, eye, 0.85);
-        browL = '<path d="M' + (L - 16) + ',' + (EY - 22) + ' q16,7 30,-2" fill="none" stroke="#3a3a44" stroke-width="3.4" stroke-linecap="round"/>';
-        browR = '<path d="M' + (R - 14) + ',' + (EY - 24) + ' q14,9 30,2" fill="none" stroke="#3a3a44" stroke-width="3.4" stroke-linecap="round"/>';
-        mouth = '<path d="M90,130 q10,-7 20,0" fill="none" stroke="#8a4a4a" stroke-width="3" stroke-linecap="round"/>';
-        break;
-      case 'angry':
-        s += eyeShape(L, EY, eye, 1.0) + eyeShape(R, EY, eye, 1.0);
-        browL = '<path d="M' + (L - 17) + ',' + (EY - 26) + ' L' + (L + 15) + ',' + (EY - 16) + '" stroke="#3a3a44" stroke-width="4.4" stroke-linecap="round"/>';
-        browR = '<path d="M' + (R + 17) + ',' + (EY - 26) + ' L' + (R - 15) + ',' + (EY - 16) + '" stroke="#3a3a44" stroke-width="4.4" stroke-linecap="round"/>';
-        mouth = '<path d="M86,130 L114,126" stroke="#8a4a4a" stroke-width="3.4" stroke-linecap="round"/>';
-        break;
-      case 'surprise':
-        s += eyeShape(L, EY, eye, 1.25) + eyeShape(R, EY, eye, 1.25);
-        browL = '<path d="M' + (L - 15) + ',' + (EY - 30) + ' q15,-5 29,0" fill="none" stroke="#3a3a44" stroke-width="3.2" stroke-linecap="round"/>';
-        browR = '<path d="M' + (R - 14) + ',' + (EY - 30) + ' q15,-5 29,0" fill="none" stroke="#3a3a44" stroke-width="3.2" stroke-linecap="round"/>';
-        mouth = '<ellipse cx="100" cy="128" rx="8" ry="10" fill="#7a3f3f"/>';
-        break;
-      case 'sleepy':
-        s += '<path d="M' + (L - 14) + ',' + (EY - 2) + ' q14,9 28,0" fill="none" stroke="#2b2b33" stroke-width="4.2" stroke-linecap="round"/>';
-        s += '<path d="M' + (R - 14) + ',' + (EY - 2) + ' q14,9 28,0" fill="none" stroke="#2b2b33" stroke-width="4.2" stroke-linecap="round"/>';
-        mouth = '<path d="M92,128 q8,6 16,-1" fill="none" stroke="#8a4a4a" stroke-width="2.8" stroke-linecap="round"/>';
-        break;
-      case 'proud':
-        s += '<path d="M' + (L - 14) + ',' + (EY + 2) + ' q14,-11 28,-2" fill="none" stroke="#2b2b33" stroke-width="4"/>';
-        s += eyeShape(R, EY, eye, 0.95);
-        browL = '<path d="M' + (L - 15) + ',' + (EY - 26) + ' q15,-8 29,-1" fill="none" stroke="#3a3a44" stroke-width="3.2" stroke-linecap="round"/>';
-        mouth = '<path d="M88,127 q13,9 24,-3" fill="none" stroke="#8a4a4a" stroke-width="3" stroke-linecap="round"/>';
-        break;
-      case 'hot':
-        s += eyeShape(L, EY, eye, 1.1) + eyeShape(R, EY, eye, 1.1);
-        browL = '<path d="M' + (L - 17) + ',' + (EY - 28) + ' L' + (L + 14) + ',' + (EY - 19) + '" stroke="#3a3a44" stroke-width="4.6" stroke-linecap="round"/>';
-        browR = '<path d="M' + (R + 17) + ',' + (EY - 28) + ' L' + (R - 14) + ',' + (EY - 19) + '" stroke="#3a3a44" stroke-width="4.6" stroke-linecap="round"/>';
-        mouth = '<path d="M84,124 q16,18 32,0 Z" fill="#7a3f3f"/>';
-        break;
-      case 'cry':
-        s += '<path d="M' + (L - 14) + ',' + (EY + 3) + ' q14,-14 28,0" fill="none" stroke="#2b2b33" stroke-width="4.2" stroke-linecap="round"/>';
-        s += '<path d="M' + (R - 14) + ',' + (EY + 3) + ' q14,-14 28,0" fill="none" stroke="#2b2b33" stroke-width="4.2" stroke-linecap="round"/>';
-        s += '<path d="M' + L + ',' + (EY + 8) + ' q-3,22 2,30" stroke="#8fd4f0" stroke-width="4" fill="none" stroke-linecap="round"/>';
-        s += '<path d="M' + R + ',' + (EY + 8) + ' q3,22 -2,30" stroke="#8fd4f0" stroke-width="4" fill="none" stroke-linecap="round"/>';
-        mouth = '<path d="M86,124 q14,16 28,0 Z" fill="#8a4a4a"/>';
-        break;
-      case 'smirk':
-        s += eyeShape(L, EY, eye, 0.9) + '<path d="M' + (R - 13) + ',' + (EY + 1) + ' q13,-11 26,-1" fill="none" stroke="#2b2b33" stroke-width="4"/>';
-        browR = '<path d="M' + (R - 13) + ',' + (EY - 27) + ' q15,-4 28,3" fill="none" stroke="#3a3a44" stroke-width="3.2" stroke-linecap="round"/>';
-        mouth = '<path d="M86,127 q16,11 26,-4" fill="none" stroke="#8a4a4a" stroke-width="3" stroke-linecap="round"/>';
-        break;
-      case 'quiet':
-        s += eyeShape(L, EY, eye, 0.78) + eyeShape(R, EY, eye, 0.78);
-        browL = '<path d="M' + (L - 15) + ',' + (EY - 25) + ' L' + (L + 15) + ',' + (EY - 24) + '" stroke="#3a3a44" stroke-width="3" stroke-linecap="round"/>';
-        browR = '<path d="M' + (R - 15) + ',' + (EY - 24) + ' L' + (R + 15) + ',' + (EY - 25) + '" stroke="#3a3a44" stroke-width="3" stroke-linecap="round"/>';
-        mouth = '<path d="M90,128 L110,128" stroke="#8a4a4a" stroke-width="2.8" stroke-linecap="round"/>';
-        break;
-      default:
-        s += eyeShape(L, EY, eye, 1) + eyeShape(R, EY, eye, 1);
-        browL = '<path d="M' + (L - 15) + ',' + (EY - 25) + ' q15,-6 29,-1" fill="none" stroke="#3a3a44" stroke-width="3.2" stroke-linecap="round"/>';
-        browR = '<path d="M' + (R - 14) + ',' + (EY - 26) + ' q15,5 29,1" fill="none" stroke="#3a3a44" stroke-width="3.2" stroke-linecap="round"/>';
-        mouth = '<path d="M90,127 q10,7 20,0" fill="none" stroke="#8a4a4a" stroke-width="2.8" stroke-linecap="round"/>';
-    }
-    return browL + browR + s + mouth;
-  }
-
-  function eyeShape(cx, cy, col, sc) {
-    var rx = 11 * sc, ry = 14 * sc;
-    return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx.toFixed(1) + '" ry="' + ry.toFixed(1) + '" fill="#fbfcff"/>' +
-      '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + (rx * 0.72).toFixed(1) + '" ry="' + (ry * 0.86).toFixed(1) + '" fill="' + col + '"/>' +
-      '<circle cx="' + cx + '" cy="' + cy + '" r="' + (rx * 0.34).toFixed(1) + '" fill="#141820"/>' +
-      '<circle cx="' + (cx - rx * 0.3).toFixed(1) + '" cy="' + (cy - ry * 0.32).toFixed(1) + '" r="' + (rx * 0.24).toFixed(1) + '" fill="#fff" opacity="0.9"/>' +
-      '<path d="M' + (cx - rx - 1) + ',' + (cy - ry * 0.62) + ' q' + rx + ',' + (-ry * 0.55) + ' ' + (rx * 2 + 2) + ',0" fill="none" stroke="#23232c" stroke-width="3.4" stroke-linecap="round"/>';
-  }
-
-  /* 髪型（キャラごと） */
-  function hair(styleId, c1, c2) {
-    switch (styleId) {
-      case 'long_soft':   // レニィ：やわらかい長め＋寝癖
-        return '<path d="M100,20 C48,20 34,66 38,110 C40,140 44,150 44,176 L58,150 C56,120 60,96 72,84 C90,96 118,96 140,80 C152,96 150,126 148,152 L162,178 C164,148 166,136 164,104 C166,62 150,20 100,20 Z" fill="' + c1 + '"/>' +
-               '<path d="M62,36 q18,-16 40,-14 q-30,10 -34,26 Z" fill="' + c2 + '" opacity="0.7"/>' +
-               '<path d="M128,18 q22,4 26,22 q-14,-16 -30,-14 Z" fill="' + c1 + '"/>';
-      case 'straight':    // ヒュウ：整った肩まで
-        return '<path d="M100,18 C50,18 34,58 36,104 L36,196 L56,196 L54,110 C60,88 74,78 100,78 C126,78 140,88 146,110 L144,196 L164,196 L164,104 C166,58 150,18 100,18 Z" fill="' + c1 + '"/>' +
-               '<path d="M56,44 C74,26 126,26 144,44 C126,64 74,64 56,44 Z" fill="' + c2 + '" opacity="0.55"/>' +
-               '<path d="M100,20 L74,84 L100,74 L126,84 Z" fill="' + c1 + '"/>';
-      case 'spiky':       // ジンパチ：ツンツン
-        return '<path d="M36,96 L44,44 L60,74 L68,22 L88,62 L100,14 L114,62 L132,24 L140,74 L156,46 L164,98 C150,66 122,54 100,54 C78,54 50,66 36,96 Z" fill="' + c1 + '"/>' +
-               '<path d="M40,104 C44,72 68,58 100,58 C132,58 156,72 160,104 C150,80 128,70 100,70 C72,70 50,80 40,104 Z" fill="' + c2 + '"/>';
-      case 'fluffy':      // ムニ：ふわふわ癖毛
-        return '<circle cx="70" cy="52" r="30" fill="' + c1 + '"/><circle cx="130" cy="52" r="30" fill="' + c1 + '"/>' +
-               '<circle cx="100" cy="38" r="34" fill="' + c1 + '"/><circle cx="52" cy="82" r="24" fill="' + c1 + '"/>' +
-               '<circle cx="148" cy="82" r="24" fill="' + c1 + '"/>' +
-               '<path d="M40,96 C42,58 66,42 100,42 C134,42 158,58 160,96 C148,74 126,64 100,64 C74,64 52,74 40,96 Z" fill="' + c2 + '"/>' +
-               '<path d="M96,10 q14,-10 20,4 q-14,-2 -16,10 Z" fill="' + c1 + '"/>';
-      case 'ponytail':    // ゲル：うなじで雑に結ぶ
-        return '<path d="M100,18 C52,18 36,58 38,104 L40,140 L56,116 C56,92 68,76 100,76 C132,76 144,92 144,116 L160,140 L162,104 C164,58 148,18 100,18 Z" fill="' + c1 + '"/>' +
-               '<path d="M150,120 C186,140 190,196 172,240 C186,190 172,148 146,134 Z" fill="' + c1 + '"/>' +
-               '<path d="M148,126 q30,26 26,66 q-4,-40 -32,-58 Z" fill="' + c2 + '" opacity="0.6"/>' +
-               '<path d="M60,34 q26,-16 56,-8 q-38,4 -50,24 Z" fill="' + c2 + '" opacity="0.5"/>';
-      case 'silver_short':// シキ：短め・毛先だけ暗い
-        return '<path d="M100,18 C54,18 36,56 38,102 L42,132 L56,110 C56,84 70,72 100,72 C130,72 144,84 144,110 L158,132 L162,102 C164,56 146,18 100,18 Z" fill="' + c1 + '"/>' +
-               '<path d="M42,118 L56,110 L56,132 Z M158,118 L144,110 L144,132 Z" fill="' + c2 + '"/>' +
-               '<path d="M66,40 q34,-18 68,-2 q-38,-4 -68,14 Z" fill="#fff" opacity="0.25"/>';
-      default:
-        return '<circle cx="100" cy="70" r="66" fill="' + c1 + '"/>';
-    }
-  }
-
-  /* 服 */
-  function body(clothA, clothB, kind) {
-    if (kind === 'child') {
-      return '<path d="M100,152 L64,178 C44,190 36,214 34,250 L34,300 L166,300 L166,250 C164,214 156,190 136,178 Z" fill="' + clothA + '"/>' +
-             '<path d="M100,152 L86,186 L100,206 L114,186 Z" fill="' + clothB + '"/>' +
-             '<rect x="34" y="286" width="132" height="14" fill="' + clothB + '" opacity="0.7"/>';
-    }
-    if (kind === 'coat') {
-      return '<path d="M100,150 L58,176 C34,190 24,222 22,268 L20,340 L180,340 L178,268 C176,222 166,190 142,176 Z" fill="' + clothA + '"/>' +
-             '<path d="M100,150 L78,168 L100,262 L122,168 Z" fill="' + clothB + '"/>' +
-             '<path d="M58,176 L46,340 L60,340 L70,180 Z M142,176 L154,340 L140,340 L130,180 Z" fill="#ffffff" opacity="0.12"/>';
-    }
-    return '<path d="M100,150 L62,176 C40,190 30,220 28,264 L26,330 L174,330 L172,264 C170,220 160,190 138,176 Z" fill="' + clothA + '"/>' +
-           '<path d="M100,150 L80,170 L100,236 L120,170 Z" fill="' + clothB + '"/>' +
-           '<path d="M62,176 L54,330 L66,330 L74,180 Z" fill="#000" opacity="0.12"/>';
-  }
-
-  /* 前髪（顔の上に重ねる薄い層） */
-  function fringe(styleId, c1, c2) {
-    switch (styleId) {
-      case 'long_soft':
-        return '<path d="M42,72 C44,36 66,18 100,18 C134,18 156,36 158,72 ' +
-               'C150,52 134,58 118,66 C104,74 84,74 68,64 C56,58 48,60 42,72 Z" fill="' + c1 + '"/>' +
-               '<path d="M118,20 q26,10 30,40 q-16,-26 -36,-30 Z" fill="' + c2 + '" opacity="0.6"/>';
-      case 'straight':
-        return '<path d="M40,70 C40,34 64,16 100,16 C136,16 160,34 160,70 ' +
-               'C152,44 130,40 100,40 C70,40 48,44 40,70 Z" fill="' + c1 + '"/>' +
-               '<path d="M100,20 L72,74 L100,62 L128,74 Z" fill="' + c1 + '"/>' +
-               '<path d="M62,30 C80,20 120,20 138,30 C118,38 82,38 62,30 Z" fill="' + c2 + '" opacity="0.45"/>';
-      case 'spiky':
-        return '<path d="M40,72 C44,40 66,22 100,22 C134,22 156,40 160,72 ' +
-               'C148,50 126,44 100,44 C74,44 52,50 40,72 Z" fill="' + c1 + '"/>' +
-               '<path d="M52,44 L58,18 L72,40 L84,12 L96,38 L108,14 L120,40 L134,20 L142,46 ' +
-               'C126,32 74,32 52,44 Z" fill="' + c1 + '"/>' +
-               '<path d="M56,62 L68,44 L78,64 Z M120,64 L130,44 L142,62 Z" fill="' + c2 + '" opacity="0.5"/>';
-      case 'fluffy':
-        return '<path d="M38,74 C40,38 64,20 100,20 C136,20 160,38 162,74 ' +
-               'C150,50 128,46 100,46 C72,46 50,50 38,74 Z" fill="' + c1 + '"/>' +
-               '<circle cx="60" cy="46" r="22" fill="' + c1 + '"/>' +
-               '<circle cx="100" cy="34" r="26" fill="' + c1 + '"/>' +
-               '<circle cx="140" cy="46" r="22" fill="' + c1 + '"/>' +
-               '<path d="M96,10 q16,-10 22,6 q-16,-2 -18,10 Z" fill="' + c1 + '"/>';
-      case 'ponytail':
-        return '<path d="M40,70 C42,36 64,18 100,18 C136,18 158,36 160,70 ' +
-               'C148,46 126,42 100,42 C74,42 52,46 40,70 Z" fill="' + c1 + '"/>' +
-               '<path d="M100,22 C118,30 130,48 134,72 C120,52 108,44 96,42 Z" fill="' + c1 + '"/>' +
-               '<path d="M62,32 q28,-14 60,-4 q-38,4 -54,22 Z" fill="' + c2 + '" opacity="0.45"/>';
-      case 'silver_short':
-        return '<path d="M40,68 C42,34 64,18 100,18 C136,18 158,34 160,68 ' +
-               'C146,46 124,40 100,40 C76,40 54,46 40,68 Z" fill="' + c1 + '"/>' +
-               '<path d="M104,22 C126,30 138,46 142,68 C130,48 116,42 100,40 Z" fill="' + c1 + '"/>' +
-               '<path d="M66,34 q34,-16 66,-2 q-36,-2 -66,14 Z" fill="#fff" opacity="0.22"/>';
-      default:
-        return '<path d="M40,72 C42,38 64,20 100,20 C136,20 158,38 160,72 ' +
-               'C146,48 124,42 100,42 C76,42 54,48 40,72 Z" fill="' + c1 + '"/>';
-    }
-  }
-
-  /* 立ち絵SVG生成 */
-  function sprite(charId, expr) {
-    var c = (window.CHARS && CHARS[charId]) || null;
-    if (!c) return '';
-    var vw = 200, vh = (c.kind === 'child' ? 320 : 350);
-    var skin = c.skin || '#f6e0d0';
-    var inner = '';
-
-    /* 後ろ髪 */
-    inner += '<g opacity="0.98">' + hair(c.hairStyle, c.hairDark || c.hair, c.hairDark || c.hair) + '</g>';
-    /* 体 */
-    inner += body(c.clothA, c.clothB, c.kind);
-    /* 首 */
-    inner += '<rect x="88" y="128" width="24" height="34" rx="10" fill="' + skin + '"/>';
-    inner += '<path d="M88,140 q12,12 24,0 L112,128 L88,128 Z" fill="#000" opacity="0.12"/>';
-    /* 顔 */
-    inner += '<ellipse cx="100" cy="92" rx="52" ry="58" fill="' + skin + '"/>';
-    inner += '<ellipse cx="62" cy="102" rx="9" ry="7" fill="#f0a0a0" opacity="0.35"/>';
-    inner += '<ellipse cx="138" cy="102" rx="9" ry="7" fill="#f0a0a0" opacity="0.35"/>';
-    inner += face(expr || 'normal', c.eye, 1);
-    /* 前髪 */
-    inner += fringe(c.hairStyle, c.hair, c.hairDark || c.hair);
-    /* 透過表現（ヒュウ） */
-    if (c.translucentHand) {
-      inner += '<ellipse cx="34" cy="300" rx="16" ry="26" fill="' + skin + '" opacity="0.28"/>';
-    }
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + vw + ' ' + vh + '">' +
-           '<g transform="translate(0,10)">' + inner + '</g></svg>';
-  }
-
+  /* ============================================================
+     立ち絵：エンジンは中身を持たない（差し替えフック方式）
+     実体は js/data/sprites_placeholder.js  ※現在は「仮絵」
+     ============================================================ */
+  var spriteProvider = null;
+  var spriteProvisional = true;
   var spCache = {};
+
+  function setSpriteProvider(fn) { spriteProvider = fn; spCache = {}; }
+  function setSpriteProvisional(v) { spriteProvisional = !!v; }
+  function isSpriteProvisional() { return spriteProvisional; }
+
   function spriteCached(charId, expr) {
+    if (!spriteProvider) return '';
     var k = charId + '|' + (expr || 'normal');
-    if (!spCache[k]) spCache[k] = sprite(charId, expr);
+    if (spCache[k] === undefined) spCache[k] = spriteProvider(charId, expr || 'normal') || '';
     return spCache[k];
   }
 
@@ -742,7 +550,7 @@ var Art = (function () {
         silhouette(560, 830, 1.8, '#050d16') +
         '<path d="M640,560 Q820,470 940,450" stroke="#c8a8f0" stroke-width="8" fill="none" opacity="0.55" stroke-linecap="round"/>', W, H);
     },
-    cg_shiki_01: function () {
+    cg_neo_01: function () {
       return svg('<defs>' + grad('g1', [[0, '#26231e'], [1, '#100e0b']]) + '</defs>' +
         '<rect width="' + W + '" height="' + H + '" fill="url(#g1)"/>' +
         '<rect x="140" y="360" width="1320" height="30" fill="#544c40"/>' +
@@ -750,15 +558,16 @@ var Art = (function () {
         '<ellipse cx="500" cy="356" rx="72" ry="20" fill="#6b6156"/>' +
         '<path d="M468,356 q32,-76 64,0" fill="none" stroke="#d8ccb4" stroke-width="3" opacity="0.4"/>' +
         silhouette(1080, 700, 1.5, '#0e0c0a') +
+        '<rect x="1180" y="430" width="10" height="300" rx="4" fill="#c8ceda" opacity="0.75"/>' +
         '<circle cx="700" cy="90" r="46" fill="#ffd89a" opacity="0.35"/>' +
         '<circle cx="700" cy="90" r="18" fill="#fff3d4"/>', W, H);
     },
-    cg_shiki_02: function () {
+    cg_neo_02: function () {
       return svg('<defs>' + grad('g1', [[0, '#0d2b3e'], [1, '#020a12']]) + '</defs>' +
         '<rect width="' + W + '" height="' + H + '" fill="url(#g1)"/>' + reso(50, 101, 60, 860) +
         '<ellipse cx="800" cy="440" rx="280" ry="260" fill="#C9B37E" opacity="0.08"/>' +
         silhouette(640, 830, 1.75, '#060c14') +
-        '<g opacity="0.45">' + silhouette(980, 830, 1.75, '#C9B37E') + '</g>' +
+        '<g opacity="0.45">' + silhouette(980, 830, 1.75, '#E8C86A') + '</g>' +
         '<rect x="740" y="420" width="120" height="70" rx="8" fill="#3a4450"/>' +
         '<circle cx="800" cy="455" r="16" fill="#8fe4ff" opacity="0.8"/>', W, H);
     },
@@ -809,7 +618,11 @@ var Art = (function () {
 
   return {
     bg: bg, bgRaw: function (id) { return (BG[id] || BG.black)(); },
-    sprite: spriteCached, cg: cg, cgIds: function () { return Object.keys(CGART); },
+    sprite: spriteCached,
+    setSpriteProvider: setSpriteProvider,
+    setSpriteProvisional: setSpriteProvisional,
+    isSpriteProvisional: isSpriteProvisional,
+    cg: cg, cgIds: function () { return Object.keys(CGART); },
     titleBg: titleBg
   };
 })();

@@ -6,12 +6,12 @@ var State = null;
 var GameState = (function () {
   'use strict';
 
-  var CHAR_IDS = ['renny', 'hyu', 'jinpachi', 'muni', 'gel', 'shiki'];
+  var CHAR_IDS = ['renny', 'hyu', 'jinpachi', 'muni', 'gel', 'neo'];
 
   function fresh(name) {
     return {
       playerName: name || 'ソラ',
-      aff: { renny: 0, hyu: 0, jinpachi: 0, muni: 0, gel: 0, shiki: 0 },
+      aff: { renny: 0, hyu: 0, jinpachi: 0, muni: 0, gel: 0, neo: 0 },
       flags: {},
       counters: { muniCalls: 0 },
       route: 'common',

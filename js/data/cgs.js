@@ -30,9 +30,9 @@ var CG_INFO = {
   cg_gel_01:   { name: '夜の海',           route: 'ゲル' },
   cg_gel_02:   { name: '四歳のまま',       route: 'ゲル' },
 
-  /* シキ */
-  cg_shiki_01: { name: '誰もいない台所',   route: 'シキ' },
-  cg_shiki_02: { name: '赦しを乞う権利',   route: 'シキ' },
+  /* ネオ */
+  cg_neo_01:   { name: '誰もいない台所',   route: 'ネオ' },
+  cg_neo_02:   { name: '剣を置く場所',     route: 'ネオ' },
 
   /* エンディング */
   cg_end_true: { name: '灯屋の全員へ',     route: 'ENDING' },

@@ -11,36 +11,36 @@ SCN.add('common_02', {
 
     { bg: 'tomoriya_kitchen', bgm: 'daily' },
     { t: '六時に起きた。' },
-    { t: '台所にはもうシキがいた。\n昨日と同じ位置に、同じ姿勢で立っていた。' },
-    { c: 'shiki', e: 'quiet', t: '……起きたのか。' },
-    { c: 'hero', n: '{name}', t: '来いって言われたので' },
-    { c: 'shiki', e: 'surprise', t: '……。' },
+    { t: '台所にはもうネオがいた。\n昨日と同じ位置に、同じ姿勢で立っていた。' },
+    { c: 'neo', e: 'surprise', t: '……起きたのか。' },
+    { c: 'hero', n: '{name}', t: '来いと言われたので' },
+    { c: 'neo', e: 'normal', t: '……。' },
     { t: '包丁が止まった。二秒くらい。' },
-    { c: 'shiki', e: 'normal', t: 'ああ。言ったな。' },
+    { c: 'neo', e: 'haughty', t: 'ああ。言ったな。私が。' },
     { t: '来ると思っていなかった、という顔だった。' },
-    { aff: { shiki: 3 } },
+    { aff: { neo: 3 } },
 
     { t: '味噌汁の鍋。豆腐と、わかめと、それから青ねぎ。\n六人分より、明らかに多い。' },
 
     { choice: [
-      { t: '「多くないですか」と訊く', set: { aff: { shiki: 3 } }, goto: 'A1' },
-      { t: '黙って器を並べる', set: { aff: { shiki: 4 } }, goto: 'A2' }
+      { t: '「多くないですか」と訊く', set: { aff: { neo: 3 } }, goto: 'A1' },
+      { t: '黙って器を並べる', set: { aff: { neo: 4 } }, goto: 'A2' }
     ] },
 
     { label: 'A1' },
     { c: 'hero', n: '{name}', t: '……ちょっと多くないですか' },
-    { c: 'shiki', e: 'quiet', t: '足りないよりいい。' },
-    { c: 'shiki', e: 'normal', t: 'ここは、来る人数が決まってない家だ。' },
+    { c: 'neo', e: 'haughty', t: '足りぬよりいい。' },
+    { c: 'neo', e: 'normal', t: 'ここは、来る人数が決まっていない家だ。' },
     { t: '意味が分からなかった。\n住人は六人しかいないのに。' },
     { goto: 'A_END' },
 
     { label: 'A2' },
     { t: '黙って戸棚を開け、器を並べた。\n七つ。数えて、八つ目も出した。' },
-    { c: 'shiki', e: 'quiet', t: '……八つか。' },
+    { c: 'neo', e: 'surprise', t: '……八つか。' },
     { c: 'hero', n: '{name}', t: '多いほうがいいかと' },
-    { c: 'shiki', e: 'normal', t: 'ああ。そのほうがいい。' },
+    { c: 'neo', e: 'normal', t: '……ふん。悪くない判断だ。' },
     { t: '彼は少しだけ黙ってから、こう言った。' },
-    { c: 'shiki', e: 'quiet', t: '……この家は、来る人数が決まってないからな。' },
+    { c: 'neo', e: 'haughty', t: 'この家は、来る人数が決まっていないからな。' },
     { label: 'A_END' },
     { hide: true },
 
@@ -155,7 +155,7 @@ SCN.add('common_02', {
     { t: 'けれど、頭の中に、知らない部屋がひとつ増えていた。' },
 
     { choice: [
-      { t: '見えたものを話す', set: { aff: { shiki: 2, hyu: 2 }, flag: 'toldVision' }, goto: 'D1' },
+      { t: '見えたものを話す', set: { aff: { neo: 2, hyu: 2 }, flag: 'toldVision' }, goto: 'D1' },
       { t: '黙っておく', set: { aff: { renny: 3 } }, goto: 'D2' }
     ] },
 

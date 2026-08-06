@@ -22,9 +22,9 @@ var ENDINGS = [
   { id: 'E14', kind: 'NORMAL', who: 'ゲル',     name: '引き上げられなかったもの', theme: '継続' },
   { id: 'E15', kind: 'BAD',    who: 'ゲル',     name: '潜りっぱなし',             theme: '自己犠牲の代償' },
 
-  { id: 'E16', kind: 'TRUE',   who: 'シキ',     name: '赦しを乞う権利',           theme: '和解・優しさ' },
-  { id: 'E17', kind: 'NORMAL', who: 'シキ',     name: '管理人のままで',           theme: '沈黙' },
-  { id: 'E18', kind: 'BAD',    who: 'シキ',     name: 'きれいな忘却',             theme: '裏切り' },
+  { id: 'E16', kind: 'TRUE',   who: 'ネオ',     name: '剣を置く場所',             theme: '和解・優しさ' },
+  { id: 'E17', kind: 'NORMAL', who: 'ネオ',     name: '異邦人のままで',           theme: '沈黙' },
+  { id: 'E18', kind: 'BAD',    who: 'ネオ',     name: 'きれいな忘却',             theme: '裏切り' },
 
   { id: 'E19', kind: 'GRAND',  who: '灯屋の全員', name: '灯屋の全員へ',           theme: '全テーマ' },
 
@@ -44,7 +44,7 @@ var EndJudge = (function () {
     jinpachi: { flag: 'T4', trueEnd: 'E07', normal: 'E08', bad: 'E09', correct: 1 },
     muni:     { flag: 'T3', trueEnd: 'E10', normal: 'E11', bad: 'E12', correct: 1 },
     gel:      { flag: 'T5', trueEnd: 'E13', normal: 'E14', bad: 'E15', correct: 2 },
-    shiki:    { flag: 'T6', trueEnd: 'E16', normal: 'E17', bad: 'E18', correct: 1 }
+    neo:      { flag: 'T6', trueEnd: 'E16', normal: 'E17', bad: 'E18', correct: 1 }
   };
 
   /* choiceIdx: 個別5話の最終選択インデックス（0/1/2）
