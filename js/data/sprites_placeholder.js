@@ -16,11 +16,14 @@
        return '<img src="assets/' + charId + '_' + expr + '.png">';
    });
 
+   ── 共通表情（全キャラ必須）──────────────────────────────
+   normal / smile / sad / angry / surprise / quiet / cry
+
    ── キャラ固有表情 ────────────────────────────────────────
    renny    : sleepy   （眠そう。デフォルト表情として最頻出）
    hyu      : proud    （得意げ。ナルシシズム）
    jinpachi : hot      （熱血。叫んでいる）
-   muni     : cry      （泣き）
+   muni     : pout     （むくれ・ふくれっ面）
    gel      : smirk    （にやり。皮肉）
    neo      : haughty  （高飛車。見下ろす）
 
@@ -198,6 +201,11 @@
                              '<path d="M86,' + (y + 28) + ' q14,16 28,0 Z" fill="#8a4a4a"/>';
       case 'smirk':   return open(L, .9) + closed(R, true) + brow(R, 2, -6) +
                              '<path d="M86,' + (y + 32) + ' q16,11 26,-4" fill="none" stroke="#8a4a4a" stroke-width="3" stroke-linecap="round"/>';
+      case 'pout':    /* ムニ固有：むくれ */
+        return brow(L, 3, -3) + brow(R, -3, 3) + open(L, .95) + open(R, .95) +
+               '<path d="M90,' + (y + 34) + ' q10,-8 20,0" fill="none" stroke="#8a4a4a" stroke-width="3.4" stroke-linecap="round"/>' +
+               '<ellipse cx="66" cy="' + (y + 22) + '" rx="11" ry="8" fill="#f0a0a0" opacity="0.45"/>' +
+               '<ellipse cx="134" cy="' + (y + 22) + '" rx="11" ry="8" fill="#f0a0a0" opacity="0.45"/>';
       case 'haughty': /* ネオ固有：見下ろす */
         m = '<path d="M' + (L - 14) + ',' + (y - 3) + ' q14,-9 28,-1" fill="none" stroke="#2a2a32" stroke-width="4" stroke-linecap="round"/>' +
             '<path d="M' + (R - 14) + ',' + (y - 4) + ' q14,-9 28,-1" fill="none" stroke="#2a2a32" stroke-width="4" stroke-linecap="round"/>';

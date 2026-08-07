@@ -1,2 +1,169 @@
-/* placeholder */
-SCN.add('renny_01', { title:'', chapter:'', lines:[] });
+/* ============================================================
+   レニィルート 第一話「眠らない夜」
+   ============================================================ */
+SCN.add('renny_01', {
+  title: 'レニィ 第一話　眠らない夜',
+  chapter: 'レニィルート',
+  next: 'renny_02',
+  lines: [
+    { bg: 'black', bgm: null },
+    { chapterCard: { sub: 'レニィルート　八月十九日', main: '第一話　眠らない夜' } },
+
+    { bg: 'tomoriya_engawa', bgm: 'sea', sfx: 'wave' },
+    { t: '縁側に、レニィがいた。' },
+    { t: '座って、空を見ていた。' },
+    { t: '――起きていた。' },
+    { t: 'それが、いちばん不自然なことだった。' },
+
+    { c: 'renny', e: 'sleepy', t: 'あ。' },
+    { c: 'renny', e: 'normal', t: '{name}も、眠れない?' },
+    { c: 'hero', n: '{name}', t: 'うん' },
+    { c: 'renny', e: 'smile', t: 'じゃあ、おそろいだね。' },
+    { t: '隣に座った。' },
+    { t: '板が、昼の熱を残していた。' },
+
+    { t: '海には、光がなかった。' },
+    { t: '潮鳴りが終わって、水位が戻ったせいだ。' },
+    { t: '残響は、深いところに沈んでいる。' },
+
+    { c: 'renny', e: 'normal', t: 'ねえ。' },
+    { c: 'renny', e: 'sleepy', t: '僕ね、寝るの、こわいんだ。' },
+    { c: 'hero', n: '{name}', t: '……前も、そう言ってた' },
+    { c: 'renny', e: 'surprise', t: 'そうだっけ。' },
+    { c: 'renny', e: 'smile', t: '……ほら。憶えてない。' },
+    { t: '笑った。' },
+    { t: 'そういうところが、この人はいちばん残酷だ。' },
+
+    { c: 'renny', e: 'normal', t: 'あのね。寝るとね。' },
+    { c: 'renny', e: 'sad', t: '次に起きたとき、僕がいなかったら、どうしよう、って。' },
+    { c: 'hero', n: '{name}', t: 'いるよ' },
+    { c: 'renny', e: 'sleepy', t: 'うん。いままでは、いた。' },
+    { c: 'renny', e: 'sad', t: '……でも、いままでは、っていうのは、\n次があるって意味じゃないでしょ。' },
+
+    { t: '五歳の子供と、同じことを言っていた。' },
+    { t: 'ムニも、「なくすとなかったことになる」と言った。' },
+    { t: 'この家には、そういう人が二人いる。' },
+
+    { choice: [
+      { t: '「朝まで起きてる」と言う', set: { aff: { renny: 7 } }, note: '寄り添う', goto: 'A1' },
+      { t: '「一緒に寝る?」と訊く', set: { aff: { renny: 5 } }, goto: 'A2' },
+      { t: '「起こしてあげる」と約束する', set: { aff: { renny: 8 }, flag: 'wakePromise' }, note: '約束', goto: 'A3' }
+    ] },
+
+    { label: 'A1' },
+    { c: 'hero', n: '{name}', t: 'じゃあ、朝まで起きてる' },
+    { c: 'renny', e: 'surprise', t: 'えっ。' },
+    { c: 'hero', n: '{name}', t: '二人なら、こわくないでしょう' },
+    { c: 'renny', e: 'smile', t: '……うん。' },
+    { c: 'renny', e: 'sleepy', t: 'でも、{name}が寝ちゃったら?' },
+    { c: 'hero', n: '{name}', t: 'そのときは、レニィが見ててくれる' },
+    { c: 'renny', e: 'surprise', t: '……あ。' },
+    { c: 'renny', e: 'smile', t: 'そっか。それならいいや。' },
+    { t: '「見ていてほしい」ではなく「見ていて」と言われて、\nこの人は初めて安心した顔をした。' },
+    { goto: 'A_END' },
+
+    { label: 'A2' },
+    { c: 'hero', n: '{name}', t: '……一緒に寝る?' },
+    { c: 'renny', e: 'surprise', t: 'え。' },
+    { c: 'renny', e: 'smile', t: 'いいの?' },
+    { c: 'hero', n: '{name}', t: '同じ部屋にいるだけです' },
+    { c: 'renny', e: 'smile', t: 'うん。じゅうぶんだよ。' },
+    { c: 'renny', e: 'sleepy', t: '……人の息の音がすると、こわくないんだ。' },
+    { goto: 'A_END' },
+
+    { label: 'A3' },
+    { c: 'hero', n: '{name}', t: 'レニィ' },
+    { c: 'renny', e: 'sleepy', t: 'ん。' },
+    { c: 'hero', n: '{name}', t: '……毎朝、私が起こす' },
+    { c: 'renny', e: 'surprise', t: '……。' },
+    { c: 'hero', n: '{name}', t: 'レニィが起きられなかったら、私が起こす。\n毎朝。何回でも' },
+    { c: 'hero', n: '{name}', t: 'だから、寝ていい' },
+    { t: '長い沈黙があった。' },
+    { t: '波が三回、鳴った。' },
+    { c: 'renny', e: 'cry', t: '……あれ。' },
+    { c: 'renny', e: 'sad', t: 'また、出てる。目から。' },
+    { c: 'hero', n: '{name}', t: '泣いてるんだよ' },
+    { c: 'renny', e: 'cry', t: '……そっか。' },
+    { c: 'renny', e: 'cry', t: 'これ、泣いてるのか。' },
+    { t: '彼は、泣き方を知らなかった。' },
+    { t: '知らないまま、二十分泣いた。' },
+    { aff: { renny: 4 } },
+    { label: 'A_END' },
+    { hide: true },
+
+    /* ---- 深夜 ---- */
+    { bg: 'tomoriya_engawa', bgm: 'sea' },
+    { cg: 'cg_renny_01' },
+    { t: '深夜三時。' },
+    { t: 'レニィは、まだ起きていた。' },
+    { t: '私も、起きていた。' },
+
+    { c: 'renny', e: 'normal', t: 'ねえ。ネオさんのこと、どう思う?' },
+    { c: 'hero', n: '{name}', t: '……分からない' },
+    { c: 'renny', e: 'smile', t: '正直だね。' },
+    { c: 'renny', e: 'sleepy', t: '僕もね、分かんない。' },
+    { c: 'renny', e: 'normal', t: 'でもね、ひとつだけ分かってることがあるよ。' },
+    { c: 'hero', n: '{name}', t: '何?' },
+    { c: 'renny', e: 'sad', t: '……あの人、{{僕を斬らない}}って言ったでしょ。' },
+    { c: 'renny', e: 'normal', t: 'それ、優しさじゃないんだ。' },
+    { c: 'hero', n: '{name}', t: '……え' },
+    { c: 'renny', e: 'sleepy', t: '斬れないんだよ。' },
+    { c: 'renny', e: 'smile', t: '僕、記憶しかないから。' },
+    { c: 'renny', e: 'smile', t: '斬ったら、僕、{{全部なくなっちゃう}}もん。' },
+
+    { t: '言葉が出なかった。' },
+    { t: 'この人は、それを、笑いながら言った。' },
+    { flag: 'rennyKnowsSelf' },
+
+    { c: 'renny', e: 'normal', t: 'だからさ。' },
+    { c: 'renny', e: 'sad', t: 'みんなが忘れて街を出ていったら、\n僕、ここに一人になるんだ。' },
+    { c: 'renny', e: 'sleepy', t: '憶えてる人が、一人だけ残る。' },
+    { c: 'renny', e: 'smile', t: '……それって、けっこう、ずるいよね。' },
+    { c: 'hero', n: '{name}', t: '誰が' },
+    { c: 'renny', e: 'smile', t: 'ネオさんが。' },
+    { c: 'renny', e: 'sad', t: '……ううん。' },
+    { c: 'renny', e: 'sad', t: '{{僕が}}。' },
+
+    { choice: [
+      { t: '「レニィはずるくない」', set: { aff: { renny: 6 } }, goto: 'B1' },
+      { t: '「私も、忘れない」', set: { aff: { renny: 8 }, flag: 'promiseRemember' }, note: '約束', goto: 'B2' }
+    ] },
+
+    { label: 'B1' },
+    { c: 'hero', n: '{name}', t: 'レニィは、ずるくない' },
+    { c: 'renny', e: 'sleepy', t: 'ううん。ずるいよ。' },
+    { c: 'renny', e: 'sad', t: '僕、ちょっとだけ、うれしいって思ったもん。' },
+    { c: 'renny', e: 'sad', t: '……みんなが忘れても、僕だけは、\nみんなのこと憶えてられるって。' },
+    { c: 'renny', e: 'cry', t: '……ひどいよね、それ。' },
+    { t: 'ひどくない、と言おうとして、やめた。' },
+    { t: '否定は、この人がいちばん求めていないものだった。' },
+    { goto: 'B_END' },
+
+    { label: 'B2' },
+    { c: 'hero', n: '{name}', t: '……私も、忘れない' },
+    { c: 'renny', e: 'surprise', t: 'えっ。' },
+    { c: 'hero', n: '{name}', t: '斬られても、忘れない。\nどうやってかは分からないけど、忘れない' },
+    { c: 'renny', e: 'sad', t: '……それ、無理だよぉ。' },
+    { c: 'hero', n: '{name}', t: '無理でも、そうする' },
+    { t: 'レニィが、こちらを見た。' },
+    { t: 'いつもの半分開いた目ではなかった。' },
+    { t: '――ちゃんと、開いていた。' },
+    { c: 'renny', e: 'normal', t: '……{name}。' },
+    { c: 'renny', e: 'smile', t: '僕、いま、はじめて、ちゃんと目が覚めた気がする。' },
+    { aff: { renny: 4 } },
+    { label: 'B_END' },
+    { hide: true },
+
+    /* ---- 朝 ---- */
+    { bg: 'slope_day', bgm: 'daily' },
+    { t: '空が白んできた。' },
+    { t: '坂の下から、海が青くなっていく。' },
+    { c: 'renny', e: 'sleepy', t: '……朝だ。' },
+    { c: 'renny', e: 'smile', t: '{name}。' },
+    { c: 'hero', n: '{name}', t: 'なに' },
+    { c: 'renny', e: 'smile', t: '朝まで、いなくならなかったよ。僕。' },
+    { t: 'それが、この人の「おはよう」だった。' },
+    { aff: { renny: 3 } },
+    { bg: 'black', bgm: null }
+  ]
+});
