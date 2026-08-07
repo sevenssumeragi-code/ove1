@@ -59,7 +59,7 @@ SCN.add('hyu_03', {
     { flag: 'T2' },
     { flag: 'hyuThreeMonths' },
 
-    { c: 'gel', e: 'cry', t: '……なんとかならないの。' },
+    { c: 'gel', e: 'cry', t: '……なんとかならないのか。' },
     { c: 'neo', e: 'normal', t: 'ならん。' },
     { t: '廊下から、声がした。' },
     { c: 'neo', e: 'haughty', t: '共鳴過剰は、進行を止める術がない。' },

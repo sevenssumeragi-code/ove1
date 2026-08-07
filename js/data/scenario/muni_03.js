@@ -138,7 +138,7 @@ SCN.add('muni_03', {
     { t: '呼ばない間に、少し薄くなった。' },
 
     { c: 'muni', e: 'quiet', t: '……ねむい。' },
-    { c: 'gel', e: 'cry', t: '寝ちゃだめ!!' },
+    { c: 'gel', e: 'cry', t: '寝るな!!' },
     { c: 'neo', e: 'haughty', t: '……寝かせろ。' },
     { c: 'gel', e: 'angry', t: 'は!?' },
     { c: 'neo', e: 'normal', t: '起きていても、薄くなる。' },

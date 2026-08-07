@@ -131,7 +131,7 @@ SCN.add('hyu_04', {
     { t: '――廊下に、四人が立っていた。' },
     { c: 'jinpachi', e: 'angry', t: '……全部、聞こえてた。' },
     { c: 'hyu', e: 'surprise', t: '…………' },
-    { c: 'gel', e: 'angry', t: 'この家、床が薄いって言ったでしょ。' },
+    { c: 'gel', e: 'angry', t: 'この家、床が薄いと言っただろう。' },
     { flag: 'everyoneHeard' },
     { label: 'A_END' },
     { hide: true },

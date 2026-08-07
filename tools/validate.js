@@ -84,6 +84,26 @@ const OWN_EXPR = {
   muni: 'pout', gel: 'smirk', neo: 'haughty'
 };
 
+/* ---- 語調ルール ----
+   一人称「私」が ヒュウ／ゲル／ネオ の3名で重複するため、
+   二人称と語彙で分離していることを機械的に担保する。 */
+const VOICE = {
+  gel: [
+    { re: /あたし|あんた/,        why: '一人称は「私」、二人称は「お前」' },
+    { re: /貴様/,                 why: '「貴様」はネオ専用' },
+    { re: /かしら|わよ|のよ。|だわ。/, why: '女性語は使わない' }
+  ],
+  neo: [
+    { re: /お前/,                 why: '二人称は「貴様」' },
+    { re: /俺|僕|あたし/,         why: '一人称は「私」' }
+  ],
+  hyu: [
+    { re: /貴様|お前/,            why: '二人称は「あなた」' }
+  ],
+  renny:    [{ re: /俺|私|あたし/, why: '一人称は「僕」' }],
+  jinpachi: [{ re: /僕|あたし|貴様/, why: '一人称は「俺」' }]
+};
+
 /* ---- 検査 ---- */
 const errors = [];
 const warns = [];
@@ -149,6 +169,11 @@ for (const [id, sc] of Object.entries(scenes)) {
     if (L.aff) {
       Object.keys(L.aff).forEach(k => {
         if (!CHARS[k]) err(id, i, `好感度対象が不正: ${k}`);
+      });
+    }
+    if (L.c && L.t && VOICE[L.c]) {
+      VOICE[L.c].forEach(rule => {
+        if (rule.re.test(L.t)) err(id, i, `語調違反（${CHARS[L.c].name}）: ${rule.why} → ${L.t}`);
       });
     }
   });
