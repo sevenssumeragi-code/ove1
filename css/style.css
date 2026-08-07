@@ -17,6 +17,12 @@
   --win-alpha:  0.78;
 }
 
+/* 文字サイズ：コンフィグ（fs-0 小 / fs-1 中 / fs-2 大）。
+   インラインstyleで指定するとメディアクエリを上書きしてしまうため、クラスで制御する */
+body.fs-0{ --msg-size: 16px; }
+body.fs-1{ --msg-size: 20px; }
+body.fs-2{ --msg-size: 24px; }
+
 *{ box-sizing: border-box; margin:0; padding:0; }
 
 html,body{
@@ -494,6 +500,9 @@ html,body{
 /* ---------- レスポンシブ ---------- */
 @media (max-width: 720px){
   :root{ --msg-size:16px; }
+  body.fs-0{ --msg-size: 14px; }
+  body.fs-1{ --msg-size: 16px; }
+  body.fs-2{ --msg-size: 19px; }
   #msgwin{ left:2%; right:2%; bottom:2%; }
   #msgbox{ padding:16px 18px 20px; min-height:120px; }
   #msgtext{ line-height:1.8; }

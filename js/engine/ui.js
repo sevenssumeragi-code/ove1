@@ -243,11 +243,12 @@ var UI = (function () {
   }
 
   function applyConfigVisuals() {
-    var r = document.documentElement.style;
-    var sizes = { 0: '16px', 1: '20px', 2: '24px' };
-    r.setProperty('--msg-size', sizes[Config.get('fontSize')] || '20px');
+    /* 文字サイズはクラスで指定する（インラインだとメディアクエリを潰すため） */
+    var fs = Config.get('fontSize');
+    document.body.classList.remove('fs-0', 'fs-1', 'fs-2');
+    document.body.classList.add('fs-' + (fs === 0 || fs === 2 ? fs : 1));
     var a = Config.get('winAlpha') / 100;
-    r.setProperty('--win-bg', 'rgba(6,16,28,' + a.toFixed(2) + ')');
+    document.documentElement.style.setProperty('--win-bg', 'rgba(6,16,28,' + a.toFixed(2) + ')');
   }
 
   return {
