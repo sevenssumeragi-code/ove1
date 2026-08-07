@@ -33,6 +33,7 @@ var Title = (function () {
     if (Storage.hasContinue()) item('CONTINUE', continueGame);
     item('LOAD', function () { openSlots('load'); });
     item('GALLERY', Gallery.openCg);
+    item('SCENE  REPLAY', Gallery.openRecall, '', GameState.endingCount() < 6);
     item('ENDINGS', Gallery.openEndings);
     item('CHARACTERS', Gallery.openDocs);
     item('CONFIG', Config.open);

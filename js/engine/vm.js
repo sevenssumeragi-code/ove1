@@ -21,8 +21,8 @@ var VM = (function () {
     running = true;
     var sc = SCN.get(sceneId);
     if (!sc) { console.error('未定義シーン: ' + sceneId); return; }
-    UI.setChapterTag((sc.chapter || '') + (sc.title ? '　│　' + sc.title : ''));
-    Storage.autoSave();
+    UI.setChapterTag((S.recall ? '回想　│　' : '') + (sc.chapter || '') + (sc.title ? '　│　' + sc.title : ''));
+    if (!S.recall) Storage.autoSave();
     step();
   }
 
@@ -93,6 +93,8 @@ var VM = (function () {
 
     /* シーン終端 */
     if (S.pc >= sc.lines.length) {
+      /* 回想モードは1シーンで終了する */
+      if (S.recall) { running = false; UI.toast('回想を終了しました'); Game.toTitle(); return; }
       if (sc.next) { stopSkipIfChoiceless(); start(sc.next, 0); }
       else { running = false; Game.toTitle(); }
       return;
@@ -111,8 +113,8 @@ var VM = (function () {
     if (L.flag) GameState.setFlag(L.flag);
     if (L.unflag) { delete GameState.get().flags[L.unflag]; }
     if (L.count) { for (var k in L.count) S.counters[k] = (S.counters[k] || 0) + L.count[k]; }
-    if (L.shake && Config.get('effects')) UI.shake();
-    if (L.flash && Config.get('effects')) UI.flash(L.flash);
+    if (L.shake && Config.get('effects') && !skipping) UI.shake();
+    if (L.flash && Config.get('effects') && !skipping) UI.flash(L.flash);
     if (L.hide) { S.sprites = []; recentSpeakers = []; UI.clearSprites(); UI.hideCg(); S.cg = null; }
     if (L.cg) {
       var isNew = GameState.unlockCg(L.cg);
@@ -149,7 +151,7 @@ var VM = (function () {
 
     if (L.choice) {
       stopAuto(); stopSkip();
-      Storage.autoSaveChoice();
+      if (!S.recall) Storage.autoSaveChoice();
       var opts = L.choice.map(function (o) {
         var locked = false;
         if (o.cond) { try { locked = !o.cond(S, GameState); } catch (e) { locked = true; } }
@@ -187,6 +189,8 @@ var VM = (function () {
 
     if (L.chapterCard) {
       S.pc++;
+      /* スキップ中・オート中は章タイトル演出を待たない */
+      if (skipping) return step();
       UI.hideWindow();
       UI.chapterCard(L.chapterCard.sub, L.chapterCard.main, function () {
         UI.showWindow();

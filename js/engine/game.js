@@ -38,6 +38,14 @@ var Game = (function () {
     ENDINGS.forEach(function (e) { if (e.id === id) end = e; });
     if (!end) { toTitle(); return; }
 
+    var S = GameState.get();
+    if (S && S.recall) {                       /* 回想中は記録せずタイトルへ */
+      UI.hideWindow();
+      U.hide(U.$('#choices'));
+      UI.toast('回想を終了しました');
+      toTitle();
+      return;
+    }
     var isNew = GameState.unlockEnding(id);
     var grandJustUnlocked = GameState.Global.grandUnlocked && id !== 'E19';
     if (id === 'E19') { GameState.Global.grandCleared = true; Storage.saveGlobal(); }

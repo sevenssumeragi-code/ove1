@@ -96,6 +96,91 @@ var Gallery = (function () {
     UI.openModal('エンディング', body);
   }
 
+  /* ---------- 回想モード（既読シーンの自由再生） ---------- */
+  function openRecall() {
+    var body = U.el('div');
+    var need = 6, got = GameState.endingCount();
+
+    if (got < need) {
+      body.appendChild(U.el('div', {
+        class: 'doc-char',
+        html: '<h3>回想モード</h3><p>エンディングを ' + need + ' 種類回収すると解放されます。<br>' +
+              '現在 <b style="color:#f0a850">' + got + ' / ' + need + '</b></p>'
+      }));
+      UI.openModal('回想', body);
+      return;
+    }
+
+    body.appendChild(U.el('p', {
+      style: 'font-size:12px;color:#9fb0c2;letter-spacing:.1em;margin-bottom:14px;',
+      text: '既読のシーンを、頭から読み直せます。好感度・フラグ・エンディングは記録されません。'
+    }));
+
+    var groups = {}, order = [];
+    SCN.each(function (id, sc) {
+      if (!sc.lines.length) return;
+      if (/^end_/.test(id)) return;
+      var read = 0;
+      for (var i = 0; i < sc.lines.length; i++) if (GameState.isRead(id, i)) read++;
+      if (!read) return;
+      var g = sc.chapter || 'その他';
+      if (!groups[g]) { groups[g] = []; order.push(g); }
+      groups[g].push({ id: id, sc: sc, read: read, total: sc.lines.length });
+    });
+
+    if (!order.length) {
+      body.appendChild(U.el('p', { class: 'doc-char', text: 'まだ読んだシーンがありません。' }));
+      UI.openModal('回想', body);
+      return;
+    }
+
+    order.forEach(function (g) {
+      body.appendChild(U.el('h3', {
+        text: g,
+        style: 'font-size:14px;font-weight:normal;letter-spacing:.2em;color:#f0a850;margin:18px 0 8px;'
+      }));
+      var grid = U.el('div', { class: 'slot-grid' });
+      groups[g].forEach(function (it) {
+        var pct = Math.round(it.read / it.total * 100);
+        var bg = null;
+        for (var i = 0; i < it.sc.lines.length; i++) {
+          if (it.sc.lines[i] && it.sc.lines[i].bg && it.sc.lines[i].bg !== 'black') { bg = it.sc.lines[i].bg; break; }
+        }
+        var thumb = U.el('div', { class: 'thumb' });
+        thumb.style.backgroundImage = Art.bg(bg || 'black');
+        var cell = U.el('div', { class: 'slot' }, [
+          thumb,
+          U.el('div', { class: 'meta' }, [
+            U.el('div', { class: 'no', text: '既読 ' + pct + '%' }),
+            U.el('div', { class: 'ti', text: it.sc.title || it.id }),
+            U.el('div', { class: 'dt', text: it.read + ' / ' + it.total + ' 行' })
+          ])
+        ]);
+        cell.addEventListener('click', function () {
+          Audio7.se('click');
+          UI.closeModal();
+          startRecall(it.id);
+        });
+        grid.appendChild(cell);
+      });
+      body.appendChild(grid);
+    });
+
+    UI.openModal('回想', body);
+  }
+
+  function startRecall(sceneId) {
+    Title.hide();
+    Backlog.clear();
+    var S = GameState.begin(GameState.Global.playerName);
+    S.recall = true;
+    ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'].forEach(function (f) { GameState.setFlag(f); });
+    GameState.CHAR_IDS.forEach(function (c) { S.aff[c] = 85; });
+    Game.enterGame();
+    VM.start(sceneId, 0);
+    UI.toast('回想モード（進行は記録されません）');
+  }
+
   /* ---------- キャラクター資料 ---------- */
   function openDocs() {
     var body = U.el('div');
@@ -121,5 +206,5 @@ var Gallery = (function () {
     UI.openModal('キャラクター資料', body);
   }
 
-  return { openCg: openCg, openEndings: openEndings, openDocs: openDocs };
+  return { openCg: openCg, openEndings: openEndings, openDocs: openDocs, openRecall: openRecall };
 })();
