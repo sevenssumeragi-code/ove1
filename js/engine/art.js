@@ -345,10 +345,17 @@ var Art = (function () {
     }
   };
 
+  /* 背景：外部画像への差し替えフック。
+     provider が CSS の background-image 値（'url("...")'）を返せばそれを使い、
+     空/未定義を返した ID だけ手続き生成にフォールバックする。 */
+  var bgProvider = null;
   var bgCache = {};
+  function setBgProvider(fn) { bgProvider = fn; bgCache = {}; }
   function bg(id) {
     if (!BG[id]) id = 'black';
-    if (!bgCache[id]) bgCache[id] = dataUri(BG[id]());
+    if (bgCache[id]) return bgCache[id];
+    var ext = bgProvider ? bgProvider(id) : '';
+    bgCache[id] = ext || dataUri(BG[id]());
     return bgCache[id];
   }
 
@@ -601,14 +608,23 @@ var Art = (function () {
     }
   };
 
+  /* CG：外部画像への差し替えフック。
+     provider は HTML 断片（例 '<img src="assets/cg/xxx.webp">'）を返す。 */
+  var cgProvider = null;
   var cgCache = {};
+  function setCgProvider(fn) { cgProvider = fn; cgCache = {}; }
   function cg(id) {
     if (!CGART[id]) return null;
-    if (!cgCache[id]) cgCache[id] = CGART[id]();
+    if (cgCache[id]) return cgCache[id];
+    var ext = cgProvider ? cgProvider(id) : '';
+    cgCache[id] = ext || CGART[id]();
     return cgCache[id];
   }
 
+  /* タイトル背景：provider が 'title' を返せばそれを使う */
   function titleBg() {
+    var ext = bgProvider ? bgProvider('title') : '';
+    if (ext) return '<div class="titleimg" style="background-image:' + ext + '"></div>';
     return svg('<defs>' + grad('g1', [[0, '#02060e'], [0.55, '#061a2e'], [1, '#0b2b40']]) + '</defs>' +
       '<rect width="' + W + '" height="' + H + '" fill="url(#g1)"/>' + stars(180, 201) +
       seaBand(600, ['#03101c'], 0) + reso(46, 211, 610, 890) +
@@ -622,7 +638,10 @@ var Art = (function () {
     setSpriteProvider: setSpriteProvider,
     setSpriteProvisional: setSpriteProvisional,
     isSpriteProvisional: isSpriteProvisional,
+    setBgProvider: setBgProvider,
+    setCgProvider: setCgProvider,
     cg: cg, cgIds: function () { return Object.keys(CGART); },
+    bgIds: function () { return Object.keys(BG); },
     titleBg: titleBg
   };
 })();

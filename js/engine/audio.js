@@ -39,9 +39,49 @@ var Audio7 = (function () {
 
   function setVol(which, v) {
     VOL[which] = v;
+    if (which === 'bgm' && extBgmEl) extBgmEl.volume = v;
     if (!ctx) return;
     if (which === 'bgm' && bgmGain) bgmGain.gain.value = v;
     if (which === 'se' && seGain) seGain.gain.value = v;
+  }
+
+  /* ============================================================
+     音源ファイルへの差し替えフック
+     provider(id) が URL を返せばその音源を再生し、
+     空/未定義を返した ID だけ合成音にフォールバックする。
+     ============================================================ */
+  var bgmProvider = null, seProvider = null;
+  var extBgmEl = null;          // 外部BGM（ループ再生中の <audio>）
+  var seCache = {};
+
+  function setBgmProvider(fn) { bgmProvider = fn; }
+  function setSeProvider(fn) { seProvider = fn; seCache = {}; }
+
+  function stopExtBgm() {
+    if (!extBgmEl) return;
+    try { extBgmEl.pause(); } catch (e) {}
+    extBgmEl = null;
+  }
+
+  function playExtBgm(url) {
+    stopExtBgm();
+    var a = new Audio(url);
+    a.loop = true;
+    a.volume = VOL.bgm;
+    extBgmEl = a;
+    /* 自動再生がブロックされた場合は次のユーザー操作で resume() から再試行する */
+    var p = a.play();
+    if (p && p.catch) p.catch(function () {});
+    return true;
+  }
+
+  function playExtSe(url) {
+    var a = seCache[url];
+    if (!a) { a = seCache[url] = new Audio(url); }
+    try { a.currentTime = 0; } catch (e) {}
+    a.volume = VOL.se;
+    var p = a.play();
+    if (p && p.catch) p.catch(function () {});
   }
 
   /* --- 単音を鳴らす --- */
@@ -169,6 +209,11 @@ var Audio7 = (function () {
   function playBgm(id) {
     if (!enabled) return;
     if (current === id) return;
+
+    /* 外部音源が用意されていればそちらを優先する */
+    var url = (id && bgmProvider) ? bgmProvider(id) : '';
+    if (url) { stopBgm(); current = id; playExtBgm(url); return; }
+
     if (!init()) return;
     resume();
     stopBgm();
@@ -190,6 +235,7 @@ var Audio7 = (function () {
 
   function stopBgm() {
     if (timer) { clearInterval(timer); timer = null; }
+    stopExtBgm();
     stopNodes();
     current = null;
   }
@@ -223,7 +269,10 @@ var Audio7 = (function () {
   };
 
   function se(id) {
-    if (!enabled || !SE[id]) return;
+    if (!enabled) return;
+    var url = (id && seProvider) ? seProvider(id) : '';
+    if (url) { playExtSe(url); return; }
+    if (!SE[id]) return;
     if (!init()) return;
     resume();
     SE[id](ctx.currentTime + 0.01);
@@ -233,7 +282,15 @@ var Audio7 = (function () {
 
   return {
     playBgm: playBgm, stopBgm: stopBgm, se: se,
-    setVol: setVol, setEnabled: setEnabled, resume: function () { init(); resume(); },
+    setVol: setVol, setEnabled: setEnabled,
+    resume: function () {
+      init(); resume();
+      /* 自動再生がブロックされていた外部BGMをここで拾い直す */
+      if (extBgmEl && extBgmEl.paused) { var p = extBgmEl.play(); if (p && p.catch) p.catch(function () {}); }
+    },
+    setBgmProvider: setBgmProvider, setSeProvider: setSeProvider,
+    bgmIds: function () { return Object.keys(BGM); },
+    seIds: function () { return Object.keys(SE); },
     currentBgm: function () { return current; }
   };
 })();

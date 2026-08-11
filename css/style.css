@@ -75,6 +75,7 @@ html,body{
 .sprite.pos-center:not(.on){ transform:translateX(-50%) translateY(14px) scale(.99); }
 .sprite.pos-right { right:2%; }
 .sprite svg{ height:100%; width:auto; display:block; }
+.sprite img.sp{ height:100%; width:auto; display:block; }
 
 #cg-layer{
   position:absolute; inset:0;
@@ -83,6 +84,7 @@ html,body{
 }
 #cg-layer.on{ opacity:1; }
 #cg-layer svg{ width:100%; height:100%; display:block; }
+#cg-layer img.cgimg{ width:100%; height:100%; object-fit:cover; display:block; }
 
 #flash{
   position:absolute; inset:0;
@@ -238,6 +240,8 @@ html,body{
 #title-screen{ background:#03080f; }
 #title-bg{ position:absolute; inset:0; overflow:hidden; }
 #title-bg svg{ width:100%; height:100%; display:block; }
+/* 外部画像のタイトル背景（Art.setBgProvider が 'title' を返した場合） */
+#title-bg .titleimg{ position:absolute; inset:0; background-size:cover; background-position:center; }
 #title-inner{
   position:relative; z-index:2;
   text-align:center;

@@ -69,25 +69,27 @@ index.html をブラウザで開くだけ。
 
 ---
 
-## ★立ち絵は「仮絵」です
+## ★グラフィック・音楽の差し替え
 
-立ち絵は**確定していません**。画面上に「仮 / WIP」バッジが表示されます。
+現在、**立ち絵は仮絵**（「仮 / WIP」バッジが出ます）、**背景・CGは手続き生成のSVG**、
+**BGM・SEはWebAudio合成**です。いずれもエンジンから完全に分離してあります。
 
-エンジンから完全に分離してあるので、**1ファイルの差し替えだけ**で本番絵に置き換えられます。
+差し替えるのは **`js/data/assets_external.js` の1ファイルだけ**です。
+
+```js
+var HAVE = { sprite:true, bg:true, cg:false, bgm:true, se:false };
+```
+
+**部分差し替えができます。** 登録しなかったIDは、これまでどおり生成描画／合成音で動きます。
 
 | | 場所 |
 |---|---|
-| 差し替え対象 | `js/data/sprites_placeholder.js` |
-| 引き継ぎ仕様 | [`docs/STEP08b_立ち絵の引き継ぎ仕様.md`](docs/STEP08b_立ち絵の引き継ぎ仕様.md) |
+| 差し替え対象 | `js/data/assets_external.js` |
+| **発注仕様書** | [`docs/STEP11_アセット引き継ぎ仕様.md`](docs/STEP11_アセット引き継ぎ仕様.md) |
+| 立ち絵の詳細 | [`docs/STEP08b_立ち絵の引き継ぎ仕様.md`](docs/STEP08b_立ち絵の引き継ぎ仕様.md) |
 
-```js
-Art.setSpriteProvider(function (charId, expr) {
-  return '<img src="assets/sprites/' + charId + '_' + expr + '.png">';
-});
-Art.setSpriteProvisional(false);
-```
-
-必要な表情は**共通7種＋キャラ固有1種＝8種／キャラ**。詳細は引き継ぎ仕様書を参照。
+必要な素材：**背景21種**（黒白を除く）／**CG21枚**／**立ち絵48枚**（6人×8表情）／
+**BGM8曲**／**SE10種**
 
 ---
 
@@ -116,7 +118,8 @@ js/
   data/
     characters.js          ★キャラ定義（名前・語尾・色の差し替え口）
     cgs.js  endings.js
-    sprites_placeholder.js ★立ち絵（仮絵・差し替え口）
+    sprites_placeholder.js 立ち絵（仮絵）
+    assets_external.js     ★外部アセット登録口（画像・音源の差し替えはここだけ）
     scenario/              シナリオ71シーン
 tools/validate.js          整合性チェッカ
 docs/                      STEP1〜10の設計書
@@ -170,6 +173,7 @@ SCN.add('common_01', {
 | [STEP8](docs/STEP08_システム設計.md) | ゲームシステム設計 |
 | [STEP8b](docs/STEP08b_立ち絵の引き継ぎ仕様.md) | 立ち絵の引き継ぎ仕様 |
 | [STEP10](docs/STEP10_最終自己監査.md) | 最終自己監査 |
+| [STEP11](docs/STEP11_アセット引き継ぎ仕様.md) | **アセット引き継ぎ仕様（グラフィック・音楽の発注書）** |
 
 ---
 
